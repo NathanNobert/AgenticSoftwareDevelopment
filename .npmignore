@@ -1,0 +1,8 @@
+.claude/settings.local.json
+temp_pack/
+project-outline.md
+.github/
+
+# Explicitly include .asd
+!.asd
+!.asd/**

@@ -1,0 +1,40 @@
+{
+  "name": "agentic-sdlc",
+  "version": "1.0.0",
+  "description": "Phase-based SDLC commands for Claude Code — research, plan, build, review, ship",
+  "bin": {
+    "agentic-sdlc": "bin/install.js"
+  },
+  "files": [
+    "bin",
+    "commands",
+    "scripts",
+    "templates",
+    ".asd"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "sdlc",
+    "agentic",
+    "slash-commands",
+    "ai-coding",
+    "context-engineering"
+  ],
+  "author": "Nathan Nobert",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nathannobert/AgenticSoftwareDevelopment"
+  },
+  "homepage": "https://github.com/nathannobert/AgenticSoftwareDevelopment#readme",
+  "bugs": {
+    "url": "https://github.com/nathannobert/AgenticSoftwareDevelopment/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "yaml": "^2.3.4"
+  }
+}

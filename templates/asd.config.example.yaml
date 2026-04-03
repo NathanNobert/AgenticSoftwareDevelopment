@@ -1,0 +1,149 @@
+# asd.config.yaml
+# Agentic SDLC Configuration
+#
+# This file defines your project structure, services, and conventions.
+# Edit this file to match your project, then run /init to generate context.
+
+# ===================
+# PROJECT
+# ===================
+project:
+  name: "My Project"
+  description: "Brief project description"
+  repository: "https://github.com/org/repo"
+
+# ===================
+# SERVICES
+# ===================
+# Define each buildable/testable unit in your codebase.
+# Each service has build, test, and lint commands that agents
+# will use for verification.
+services:
+  api:
+    name: "API"
+    type: "node"                          # node | dotnet | python | go | rust | etc.
+    path: "src/api"
+
+    build:
+      command: "npm run build"
+      working_dir: "."
+
+    test:
+      command: "npm test"
+      working_dir: "."
+      coverage:
+        threshold: 80
+
+    lint:
+      command: "npm run lint"
+
+  # Example additional service
+  # web:
+  #   name: "Web Frontend"
+  #   type: "node"
+  #   path: "src/web"
+  #   build:
+  #     command: "npm run build"
+  #     working_dir: "src/web"
+  #   test:
+  #     command: "npm test"
+  #     working_dir: "src/web"
+  #   lint:
+  #     command: "npm run lint"
+  #     working_dir: "src/web"
+
+# ===================
+# DOMAINS
+# ===================
+# Logical areas of your codebase with ownership.
+# Used for routing work and identifying reviewers.
+domains:
+  auth:
+    name: "Authentication"
+    description: "User authentication, sessions, RBAC"
+    paths:
+      - "src/api/auth/**"
+      - "src/web/auth/**"
+    owners:
+      - name: "Alice"
+
+  # Example additional domain
+  # billing:
+  #   name: "Billing & Payments"
+  #   description: "Payment processing, invoicing"
+  #   paths:
+  #     - "src/api/billing/**"
+  #   owners:
+  #     - name: "Bob"
+
+# ===================
+# QUALITY GATES
+# ===================
+quality_gates:
+  pre_commit:
+    - lint
+    - build
+    - test
+  pre_pr:
+    - lint
+    - build
+    - test
+
+# ===================
+# CONVENTIONS
+# ===================
+conventions:
+  commits:
+    format: "conventional"
+    pattern: "^(feat|fix|docs|refactor|test|chore)(\\(.+\\))?: .+"
+
+  branches:
+    main: "main"
+    feature_prefix: "feature/"
+    bugfix_prefix: "bugfix/"
+
+# ===================
+# PATHS
+# ===================
+# Directory structure for agent workspace artifacts
+paths:
+  workspace: ".asd"
+  work: ".asd/work"
+  archive: ".asd/archive"
+
+# ===================
+# PERMISSIONS
+# ===================
+# Auto-allowed commands written to .claude/settings.json by /init.
+# Prevents constant permission prompts while maintaining security.
+permissions:
+  base:
+    - "Bash(git *)"
+    - "Bash(cat:*)"
+    - "Bash(ls:*)"
+    - "Bash(mkdir:*)"
+    - "Bash(cp:*)"
+    - "Bash(mv:*)"
+    - "Bash(echo:*)"
+    - "Bash(head:*)"
+    - "Bash(tail:*)"
+    - "Bash(grep:*)"
+    - "Bash(find:*)"
+
+  node:
+    - "Bash(npm:*)"
+    - "Bash(npx:*)"
+    - "Bash(node:*)"
+
+  dotnet:
+    - "Bash(dotnet:*)"
+
+  python:
+    - "Bash(python:*)"
+    - "Bash(pip:*)"
+    - "Bash(pytest:*)"
+
+  go:
+    - "Bash(go:*)"
+
+  custom: []
